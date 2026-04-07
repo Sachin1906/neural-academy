@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NeuralAcademy — Master Artificial Intelligence from fundamentals to advanced topics. Interactive lessons, AI chatbot tutor, and comprehensive learning paths.">
+  <meta name="keywords" content="AI, Artificial Intelligence, Machine Learning, Deep Learning, NLP, Computer Vision, Learn AI">
+  <meta name="author" content="NeuralAcademy">
+  <title>NeuralAcademy — Master AI & Machine Learning</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Futuristic Boot Loader -->
+  <div id="boot-loader" class="boot-loader">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Brain.png" alt="Brain">
+      </div>
+      <div class="loader-status">
+        <span class="status-text">NEURAL CORE INITIALIZING</span>
+        <div class="status-bar"><div class="bar-fill"></div></div>
+      </div>
+      <div class="loader-scan"></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Animated Background Mesh -->
+  <div class="bg-mesh">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ━━━ Navigation ━━━ -->
+  <nav class="nav" id="main-nav">
+    <a href="#" class="nav-logo" id="nav-logo" onclick="showHome()">
+      <div class="logo-icon">🧠</div>
+      <span>NeuralAcademy</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#" class="active" id="nav-home" onclick="showHome()">Home</a></li>
+      <li><a href="#" id="nav-paths" onclick="showSection('paths')">Learning Paths</a></li>
+      <li><a href="#" id="nav-glossary" onclick="showSection('glossary')">AI Glossary</a></li>
+      <li><a href="#" id="nav-resources" onclick="showSection('resources')">Resources</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-bar" id="global-search" placeholder="Search topics, lessons..." oninput="handleSearch(this.value)">
+      </div>
+      <div class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+        <div class="toggle-thumb">🌙</div>
+      </div>
+      <!-- Auth: Sign In Button (shown when logged out) -->
+      <div id="auth-section" style="display: flex; align-items: center;">
+        <button class="btn btn-primary" style="padding: 6px 16px; font-size: 0.85rem;" onclick="showAuthModal()">Sign In</button>
+      </div>
+      <!-- Auth: User Info (shown when logged in) -->
+      <div id="user-section" style="display: none; align-items: center; gap: 8px;">
+        <span id="user-name" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);"></span>
+        <button class="btn-icon" onclick="signOut()" title="Sign Out">🚪</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </nav>
+
+  <!-- ━━━ Toast Notification ━━━ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ━━━ MAIN CONTENT VIEWS ━━━ -->
+
+  <!-- HOME VIEW -->
+  <div id="home-view">
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-image">
+        <img src="assets/hero-brain.png" alt="AI Neural Network">
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse"></span>
+          <span>Now with AI-Powered Chatbot Tutor</span>
+        </div>
+        <h1>
+          Master the Future of<br>
+          <span class="gradient-text">Artificial Intelligence</span>
+        </h1>
+        <p>
+          Comprehensive, interactive learning paths to take you from AI beginner to expert. 
+          Explore Machine Learning, Deep Learning, NLP, Computer Vision, and more — 
+          all guided by your personal AI tutor.
+        </p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary" onclick="showSection('paths')">
+            🚀 Start Learning
+          </a>
+          <a href="#" class="btn btn-secondary" onclick="openChat()">
+            🤖 Talk to AI Tutor
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="39">0</div>
+        <div class="stat-label">Interactive Lessons</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="8">0</div>
+        <div class="stat-label">Learning Paths</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="170">0</div>
+        <div class="stat-label">AI Concepts Covered</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="40">0</div>
+        <div class="stat-label">Hours of Content</div>
+      </div>
+    </div>
+
+    <!-- Learning Paths Section -->
+    <section class="section" id="paths-section">
+      <div class="section-header reveal">
+        <span class="label" data-text="Learning Paths">Learning Paths</span>
+        <h2>Choose Your AI Journey</h2>
+        <p>Structured courses designed by AI experts. Each path takes you from fundamentals to mastery.</p>
+      </div>
+
+      <div class="tabs reveal" id="path-tabs">
+        <button class="tab-btn active" onclick="filterPaths('all')">All Paths</button>
+        <button class="tab-btn" onclick="filterPaths('beginner')">Beginner</button>
+        <button class="tab-btn" onclick="filterPaths('intermediate')">Intermediate</button>
+        <button class="tab-btn" onclick="filterPaths('advanced')">Advanced</button>
+      </div>
+
+      <div class="paths-grid" id="paths-grid">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features-section">
+      <div class="section-header reveal">
+        <span class="label" data-text="Why NeuralAcademy">Why NeuralAcademy</span>
+        <h2>Everything You Need to Master AI</h2>
+        <p>Built for dedicated learners who want more than just surface-level knowledge.</p>
+      </div>
+      <div class="features-grid reveal">
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(108,99,255,0.15); color: #6C63FF;">📖</div>
+          <h3>In-Depth Articles</h3>
+          <p>Well-researched, detailed articles explaining every concept from first principles to advanced applications.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(0,212,170,0.15); color: #00D4AA;">🤖</div>
+          <h3>AI Chat Tutor</h3>
+          <p>Ask questions anytime. Our intelligent chatbot explains concepts, solves doubts, and guides your learning journey.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(255,107,157,0.15); color: #FF6B9D;">🧪</div>
+          <h3>Interactive Quizzes</h3>
+          <p>Test your understanding with quizzes at the end of each lesson. Track your progress and identify weak areas.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(255,183,77,0.15); color: #FFB74D;">🗺️</div>
+          <h3>Structured Paths</h3>
+          <p>Follow curated learning paths from beginner to advanced. No more confusion about what to study next.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(100,181,246,0.15); color: #64B5F6;">📚</div>
+          <h3>AI Glossary</h3>
+          <p>Comprehensive glossary of 100+ AI/ML terms. Quick reference whenever you encounter unfamiliar jargon.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: rgba(206,147,216,0.15); color: #CE93D8;">🌙</div>
+          <h3>Dark & Light Mode</h3>
+          <p>Study comfortably any time of day. Switch between beautifully crafted dark and light themes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+      <div class="cta-section reveal">
+        <h2>Ready to Begin Your AI Journey?</h2>
+        <p>Join thousands of learners mastering artificial intelligence — one lesson at a time.</p>
+        <div class="hero-buttons" style="justify-content: center;">
+          <a href="#" class="btn btn-primary" onclick="showSection('paths')">
+            🚀 Explore Learning Paths
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" onclick="showHome()">
+            <div class="logo-icon">🧠</div>
+            <span>NeuralAcademy</span>
+          </a>
+          <p>Your comprehensive platform to learn everything about Artificial Intelligence, Machine Learning, Deep Learning, and beyond.</p>
+        </div>
+        <div>
+          <h4>Learning</h4>
+          <ul>
+            <li><a href="#" onclick="showSection('paths')">Learning Paths</a></li>
+            <li><a href="#" onclick="showSection('glossary')">AI Glossary</a></li>
+            <li><a href="#" onclick="showSection('resources')">Resources</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Topics</h4>
+          <ul>
+            <li><a href="#" onclick="openTopic('ml')">Machine Learning</a></li>
+            <li><a href="#" onclick="openTopic('dl')">Deep Learning</a></li>
+            <li><a href="#" onclick="openTopic('nlp')">NLP</a></li>
+            <li><a href="#" onclick="openTopic('cv')">Computer Vision</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 NeuralAcademy. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" title="GitHub">⭐</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Discord">💬</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ━━━ TOPIC DETAIL VIEW ━━━ -->
+  <div id="topic-view" class="view-hidden">
+    <div class="topic-hero">
+      <button class="back-btn" onclick="showSection('paths')">← Back to Learning Paths</button>
+      <h1 id="topic-title"></h1>
+      <p id="topic-description"></p>
+    </div>
+    <div class="lessons-container" id="lessons-list">
+      <!-- Lessons injected by JS -->
+    </div>
+  </div>
+
+  <!-- ━━━ LESSON CONTENT VIEW ━━━ -->
+  <div id="lesson-view" class="view-hidden">
+    <div class="article-container">
+      <button class="back-btn" id="lesson-back-btn" onclick="backFromLesson()">← Back to Lessons</button>
+      <h1 id="lesson-title"></h1>
+      <div class="article-body" id="lesson-body">
+        <!-- Article content injected by JS -->
+      </div>
+
+      <!-- Quiz at bottom -->
+      <div class="quiz-container" id="lesson-quiz" style="display:none;">
+        <h3 id="quiz-question"></h3>
+        <div id="quiz-options"></div>
+      </div>
+
+      <div style="margin-top: var(--space-xl); display: flex; justify-content: space-between;">
+        <button class="btn btn-secondary" id="prev-lesson-btn" onclick="navigateLesson(-1)">← Previous</button>
+        <button class="btn btn-primary" id="next-lesson-btn" onclick="navigateLesson(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ━━━ GLOSSARY VIEW ━━━ -->
+  <div id="glossary-view" class="view-hidden">
+    <section class="section" style="padding-top: 120px;">
+      <div class="section-header">
+        <span class="label" data-text="Reference">Reference</span>
+        <h2>AI & ML Glossary</h2>
+        <p>Quick reference for all essential artificial intelligence terminology.</p>
+      </div>
+      <div class="glossary-search">
+        <div class="search-container" style="max-width: 100%;">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-bar" id="glossary-search-input" placeholder="Search terms..." oninput="filterGlossary(this.value)" style="width: 100%;">
+        </div>
+      </div>
+      <div class="glossary-grid" id="glossary-grid">
+        <!-- Glossary items injected by JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- ━━━ RESOURCES VIEW ━━━ -->
+  <div id="resources-view" class="view-hidden">
+    <section class="section" style="padding-top: 120px;">
+      <div class="section-header">
+        <span class="label" data-text="Go Further">Go Further</span>
+        <h2>Curated AI Resources</h2>
+        <p>Handpicked books, courses, tools, and research papers to deepen your knowledge.</p>
+      </div>
+      <div class="tabs" id="resource-tabs">
+        <button class="tab-btn active" onclick="filterResources('all')">All</button>
+        <button class="tab-btn" onclick="filterResources('books')">📚 Books</button>
+        <button class="tab-btn" onclick="filterResources('courses')">🎓 Courses</button>
+        <button class="tab-btn" onclick="filterResources('tools')">🔧 Tools</button>
+        <button class="tab-btn" onclick="filterResources('papers')">📄 Papers</button>
+      </div>
+      <div class="paths-grid" id="resources-grid">
+        <!-- Resource cards injected by JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- ━━━ CHATBOT ━━━ -->
+  <button class="chat-fab" id="chat-fab" onclick="toggleChat()" title="Chat with AI Tutor">
+    🤖
+  </button>
+
+  <div class="chat-window" id="chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-info">
+        <h3>Neural — AI Tutor</h3>
+        <p>Always here to help</p>
+      </div>
+      <button class="chat-close" onclick="toggleChat()" title="Close Chat">✕</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="chat-message bot">
+        Hey there! 👋 I'm <strong>Neural</strong>, your AI tutor. Ask me anything about Artificial Intelligence, Machine Learning, Deep Learning, or any related topic!
+        <div class="msg-time">Just now</div>
+      </div>
+    </div>
+    <div class="chat-suggestions" id="chat-suggestions">
+      <button onclick="sendSuggestion('What is Machine Learning?')">What is ML?</button>
+      <button onclick="sendSuggestion('Explain neural networks simply')">Neural Networks</button>
+      <button onclick="sendSuggestion('What is the difference between AI and ML?')">AI vs ML</button>
+      <button onclick="sendSuggestion('How do I start learning AI?')">Getting Started</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask me anything about AI..." onkeypress="if(event.key==='Enter')sendMessage()">
+      <button onclick="sendMessage()" title="Send">➤</button>
+    </div>
+  </div>
+
+  <!-- ━━━ AUTH MODAL ━━━ -->
+  <div id="auth-modal" style="display:none; position:fixed; inset:0; z-index:999; background:rgba(0,0,0,0.6); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center;">
+    <div style="background:var(--bg-secondary); border:var(--glass-border); border-radius:var(--radius-xl); padding:var(--space-xl); width:100%; max-width:400px; position:relative;">
+      <button onclick="hideAuthModal()" style="position:absolute; top:12px; right:16px; background:none; border:none; color:var(--text-muted); font-size:1.3rem; cursor:pointer;">✕</button>
+      <div style="text-align:center; margin-bottom:var(--space-lg);">
+        <div class="logo-icon" style="margin:0 auto var(--space-sm); width:48px; height:48px; font-size:1.5rem;">🧠</div>
+        <h2 style="font-size:1.4rem; font-weight:800;" id="auth-modal-title">Sign In</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">Save your progress & sync across devices</p>
+      </div>
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div id="auth-name-field" style="display:none; margin-bottom:var(--space-md);">
+          <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:4px; color:var(--text-secondary);">Full Name</label>
+          <input type="text" id="auth-name" placeholder="Your name" style="width:100%; padding:10px 14px; border:1px solid var(--border-primary); border-radius:var(--radius-md); background:var(--bg-input); color:var(--text-primary); font-family:var(--font-primary); font-size:0.9rem; outline:none;">
+        </div>
+        <div style="margin-bottom:var(--space-md);">
+          <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:4px; color:var(--text-secondary);">Email</label>
+          <input type="email" id="auth-email" placeholder="you@example.com" required style="width:100%; padding:10px 14px; border:1px solid var(--border-primary); border-radius:var(--radius-md); background:var(--bg-input); color:var(--text-primary); font-family:var(--font-primary); font-size:0.9rem; outline:none;">
+        </div>
+        <div style="margin-bottom:var(--space-lg);">
+          <label style="font-size:0.85rem; font-weight:600; display:block; margin-bottom:4px; color:var(--text-secondary);">Password</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required minlength="6" style="width:100%; padding:10px 14px; border:1px solid var(--border-primary); border-radius:var(--radius-md); background:var(--bg-input); color:var(--text-primary); font-family:var(--font-primary); font-size:0.9rem; outline:none;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;" id="auth-submit-btn">Sign In</button>
+      </form>
+      <div style="text-align:center; margin-top:var(--space-md);">
+        <button onclick="signInWithGoogle()" class="btn btn-secondary" style="width:100%; justify-content:center; margin-bottom:var(--space-md);">🔵 Continue with Google</button>
+        <p style="font-size:0.85rem; color:var(--text-muted);">
+          <span id="auth-toggle-text">Don't have an account?</span>
+          <a href="#" onclick="toggleAuthMode()" style="color:var(--brand-primary); text-decoration:none; font-weight:600;" id="auth-toggle-link">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="app.js"></script>
+  <script src="supabase.js"></script>
+  <script>
+    // ── Auth Modal Logic ──
+    let authMode = 'signin';
+
+    function showAuthModal() {
+      document.getElementById('auth-modal').style.display = 'flex';
+    }
+
+    function hideAuthModal() {
+      document.getElementById('auth-modal').style.display = 'none';
+    }
+
+    function toggleAuthMode() {
+      authMode = authMode === 'signin' ? 'signup' : 'signin';
+      document.getElementById('auth-modal-title').textContent = authMode === 'signin' ? 'Sign In' : 'Create Account';
+      document.getElementById('auth-submit-btn').textContent = authMode === 'signin' ? 'Sign In' : 'Create Account';
+      document.getElementById('auth-name-field').style.display = authMode === 'signup' ? 'block' : 'none';
+      document.getElementById('auth-toggle-text').textContent = authMode === 'signin' ? "Don't have an account?" : 'Already have an account?';
+      document.getElementById('auth-toggle-link').textContent = authMode === 'signin' ? 'Sign Up' : 'Sign In';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+      const name = document.getElementById('auth-name').value;
+
+      if (authMode === 'signup') {
+        const result = await signUp(email, password, name);
+        if (result) hideAuthModal();
+      } else {
+        const result = await signIn(email, password);
+        if (result) hideAuthModal();
+      }
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('auth-modal').addEventListener('click', function(e) {
+      if (e.target === this) hideAuthModal();
+    });
+  </script>
+</body>
+</html>
